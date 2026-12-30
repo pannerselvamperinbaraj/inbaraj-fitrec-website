@@ -90,6 +90,20 @@
     .steps{max-width:1100px;margin:38px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
     .step{text-align:center;padding:12px}.step-num{width:58px;height:58px;border:1px solid var(--cyan);color:var(--cyan);border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;font-size:20px;font-weight:800}
     .step h3{font-size:15px;margin:0 0 9px}.step p{color:#b6c8ce;font-size:12px;line-height:1.65;margin:0}
+
+    .upi-payment{padding:64px 5%;background:#f6f8f8;color:#10232d}
+    .upi-wrap{max-width:1050px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:#fff;border:1px solid #e2e9e9;border-radius:20px;padding:30px;box-shadow:0 12px 30px #10232d12}
+    .upi-copy .kicker{color:#008c99;font-weight:850;letter-spacing:2px;font-size:11px}
+    .upi-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:10px 0;color:#10232d}
+    .upi-copy p{color:#5f6e76;line-height:1.7;font-size:14px}
+    .upi-id{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f1f7f8;border:1px solid #dce9eb;border-radius:10px;padding:13px 15px;margin:18px 0;color:#10232d;font-weight:800;overflow-wrap:anywhere}
+    .upi-copy-btn{border:0;border-radius:8px;background:#00aebd;color:#06202a;padding:10px 14px;font-weight:850;cursor:pointer;white-space:nowrap}
+    .upi-qr-card{text-align:center;background:#f8fbfb;border:1px solid #e4ebeb;border-radius:16px;padding:18px}
+    .upi-qr-card img{display:block;width:min(100%,340px);height:auto;margin:0 auto 12px;border-radius:10px}
+    .upi-qr-card strong{display:block;color:#10232d;font-size:14px}.upi-qr-card small{display:block;color:#69777d;margin-top:5px;line-height:1.5}
+    .upi-note{font-size:12px!important;color:#77848a!important;margin-top:16px}
+    @media(max-width:720px){.upi-wrap{grid-template-columns:1fr;padding:20px}.upi-qr-card img{width:min(100%,300px)}.upi-id{align-items:flex-start;flex-direction:column}}
+
     .contact{padding:68px 5%;text-align:center;background:#031018}
     .contact-box{max-width:850px;margin:auto;border:1px solid #087e8b;border-radius:18px;padding:42px 25px;background:radial-gradient(ellipse at 50% 0,#08708038,transparent 65%),#061923}
     footer{padding:24px 5%;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #12333d;color:#a8bbc1;font-size:12px}
@@ -166,6 +180,24 @@
       <article class="price-card"><img src="assets/thai-stretch.webp" alt="Assisted Thai stretch session"><div class="price-body"><h3>Thai Stretch</h3><p class="price-desc">In-person assisted stretching appointment.</p><div class="price-band"><div class="price-main">₹4,000</div><div class="price-small">1-Hour Session</div></div><ul class="price-list"><li>Deep stretch session</li><li>Release tension</li><li>Support flexibility</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27d%20like%20to%20book%20a%20Thai%20Stretch%20appointment.">Book Now →</a></div></article>
       <article class="price-card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=720&q=80" alt="Healthy balanced nutrition"><div class="price-body"><h3>Nutrition Guidance</h3><p class="price-desc">Monthly or quarterly personalised diet chart plan.</p><div class="price-band"><div class="price-main">₹600 <span class="price-unit">/ Month</span></div><div class="price-small">₹1,500 / Quarter</div></div><ul class="price-list"><li>Personalised diet chart</li><li>Progress-based plan</li><li>Quarterly updates</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Nutrition%20Guidance.">Get Plan →</a></div></article>
       <article class="price-card corporate"><img src="assets/corporate-fitness.webp" alt="Corporate group fitness program"><div class="price-body"><h3>Corporate Fitness Program</h3><p class="price-desc">Custom fitness and wellness programs for your team.</p><div class="price-band"><div class="price-main">Custom Plans</div><div class="price-small">Flexible team options</div></div><ul class="price-list"><li>Team wellness programs</li><li>Onsite / online sessions</li><li>Scalable and flexible plans</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27d%20like%20to%20request%20a%20purpose-specific%20corporate%20fitness%20proposal.">✉ Request Your Purpose →</a></div></article>
+    </div>
+  </section>
+  <section class="upi-payment" id="payment">
+    <div class="upi-wrap">
+      <div class="upi-copy">
+        <div class="kicker">SIMPLE &amp; SECURE UPI PAYMENT</div>
+        <h2>CONFIRM YOUR PROGRAM. THEN PAY.</h2>
+        <p>After we confirm your selected fitness program and payment amount on WhatsApp, scan the QR code or use the UPI ID below. Please share your payment reference after completing the transfer.</p>
+        <div class="upi-id"><span id="fitrecUpiId">perinbaraj11@oksbi</span><button class="upi-copy-btn" type="button" onclick="(function(){var t='perinbaraj11@oksbi';if(navigator.clipboard&amp;&amp;navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){document.getElementById('upiCopyStatus').textContent='UPI ID copied';}).catch(function(){document.getElementById('upiCopyStatus').textContent='Please copy the UPI ID manually';});}else{document.getElementById('upiCopyStatus').textContent='Please copy the UPI ID manually';}})()">COPY UPI ID</button></div>
+        <p id="upiCopyStatus" aria-live="polite" style="font-size:12px;margin:0;color:#008c99"></p>
+        <a class="price-link" style="display:inline-block;margin-top:18px;padding:12px 20px" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%20have%20completed%20the%20UPI%20payment.%20I%20will%20share%20the%20transaction%20reference%20for%20verification.">SEND PAYMENT REFERENCE ON WHATSAPP →</a>
+        <p class="upi-note">Please verify the payment with Inbaraj before your booking is confirmed. The UPI payment may display the proprietor's personal name, Perinbaraj Raj, rather than INBARAJ FITREC.</p>
+      </div>
+      <div class="upi-qr-card">
+        <img src="assets/inbaraj-upi-qr.png" alt="INBARAJ FITREC UPI payment QR code">
+        <strong>Scan to pay using any UPI app</strong>
+        <small>Use this QR code only after your program and amount have been confirmed on WhatsApp.</small>
+      </div>
     </div>
   </section>
   <section class="contact" id="contact"><div class="contact-box"><div class="kicker">LET'S GET STARTED</div><h2>READY TO MOVE FORWARD?</h2><p class="sub">Tell me about your fitness goals and let's discuss the right coaching option for you.</p><a class="primary" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20your%20fitness%20coaching.">ENQUIRE ON WHATSAPP →</a></div></section>
