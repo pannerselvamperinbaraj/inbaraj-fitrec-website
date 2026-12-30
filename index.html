@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INBARAJ FITREC — personalised fitness coaching and recovery services.">
+  <title>INBARAJ FITREC | Fitness & Recovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#03121a;--navy2:#061d27;--cyan:#00d9e8;--cyan2:#00aebe;--white:#f7fbfc;--muted:#b7c8ce}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--navy);color:var(--white);font-family:Montserrat,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topbar{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;background:rgba(2,12,17,.96);border-bottom:1px solid rgba(0,217,232,.18);position:relative;z-index:10}
+    .brand{font-weight:900;font-style:italic;font-size:clamp(21px,2.2vw,31px);letter-spacing:-1.3px;line-height:1}
+    .brand span{color:var(--cyan)}.tagline{font-size:10px;letter-spacing:2px;margin-top:7px;color:#d7e3e7;font-weight:700;font-style:normal}
+    nav{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:13px;font-weight:700}
+    nav>a,.dropbtn{opacity:.9;transition:.2s}nav>a:hover,.dropbtn:hover{color:var(--cyan)}
+    .dropdown{position:relative}.dropbtn{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:15px 0}
+    .menu{display:none;position:absolute;top:100%;left:-20px;width:290px;background:#f8fbfc;color:#10232a;border-radius:12px;padding:10px;box-shadow:0 18px 48px #0008;border:1px solid #d9e7eb}
+    .dropdown:hover .menu,.dropdown:focus-within .menu,.dropdown.open .menu{display:block}
+    .menu a{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:8px;font-size:13px;font-weight:650}
+    .menu a:hover{background:#e6f9fb;color:#007f8d}.menu .ico{width:23px;color:#008b9b;font-size:17px;text-align:center}
+    .nav-cta{background:var(--cyan);color:#00151b;padding:13px 19px;border-radius:9px;font-weight:800;white-space:nowrap}
+    .nav-cta:hover,.primary:hover{background:#55eff7}
+    .mobile-toggle{display:none;background:none;color:white;border:1px solid #3c626d;border-radius:8px;padding:9px 12px;font-size:20px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;position:relative;overflow:hidden;padding:55px 4.5% 40px;background:radial-gradient(ellipse at 78% 45%,#00647755 0,transparent 37%),linear-gradient(110deg,#020d13 0%,#041b24 58%,#03151d 100%)}
+    .hero:before{content:"";position:absolute;width:650px;height:650px;border:1px solid #00d9e81c;border-radius:50%;right:2%;top:2%;box-shadow:0 0 0 55px #00d9e808,0 0 0 110px #00d9e805}
+    .hero-copy{position:relative;z-index:2;max-width:690px;padding:20px 0}
+    .eyebrow{display:flex;align-items:center;gap:15px;color:#9deff4;font-size:13px;letter-spacing:2.4px;font-weight:700;margin-bottom:24px}
+    .eyebrow:before{content:"";width:48px;height:4px;background:var(--cyan);border-radius:4px}
+    h1{font-size:clamp(42px,5.4vw,76px);line-height:1.03;letter-spacing:-2.7px;margin:0 0 23px;font-weight:900;font-style:italic}
+    h1 .accent{color:var(--cyan);display:block}
+    .intro{max-width:540px;color:#d1dce0;font-size:17px;line-height:1.75;margin:0 0 28px}
+    .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 23px;border-radius:10px;font-weight:850;font-size:14px;transition:.2s}
+    .primary{background:var(--cyan);color:#00151b}.secondary{border:1px solid #8deaf0;color:#eafcff}
+    .secondary:hover{background:#0a3540}
+    .note{margin-top:17px;color:#c2d0d5;font-size:13px}
+    .hero-visual{height:590px;position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center}
+    .hero-visual:after{content:"";position:absolute;inset:8% 0 0 0;background:linear-gradient(90deg,#03131b00,#03131b00 65%,#03131b55);pointer-events:none}
+    .hero-visual img{height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 35px #0008);position:relative;z-index:1}
+    .services{padding:76px 5% 85px;background:#04151d}
+    .section-head{text-align:center;margin:0 auto 36px}.kicker{color:var(--cyan);font-size:12px;letter-spacing:2.5px;font-weight:800}
+    h2{font-size:clamp(28px,3.2vw,42px);margin:12px 0;color:#f5fbfc;font-weight:850;letter-spacing:-1px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.7}
+    .service-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .service-card{border:1px solid #087e8b;background:linear-gradient(145deg,#08232d,#04151d);border-radius:13px;padding:25px 19px;min-height:145px;transition:.2s}
+    .service-card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 12px 35px #00d9e814}
+    .services{background:#f7f8f6;color:#10202a;padding:70px 4% 82px}
+    .services .section-head h2{color:#10202a}.services .section-head .sub{color:#65727a}.services .kicker{color:#008e9b}
+    .service-grid.service-gallery{max-width:1320px;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    .service-gallery .service-card{padding:10px 10px 18px;min-height:0;background:#fff;color:#13232c;border:1px solid #e6eaeb;border-radius:19px;overflow:hidden;box-shadow:0 10px 24px #14232a12;transition:transform .2s,box-shadow .2s}
+    .service-gallery .service-card:hover{transform:translateY(-5px);border-color:#d5e6e8;box-shadow:0 16px 32px #14232a1b}
+    .service-gallery .service-card img{display:block;width:100%;height:190px;object-fit:cover;border-radius:13px}
+    .service-content{text-align:center;padding:15px 9px 2px}
+    .service-gallery .service-content h3{font-size:17px;margin:0 0 9px;color:#12232c}
+    .service-gallery .service-content p{font-size:13px;line-height:1.55;color:#69757b;min-height:42px;margin:0 0 13px}
+    .service-gallery .service-content a{font-size:13px;font-weight:750;color:#c64d16}
+    .service-gallery .service-content a:hover{color:#008b9b}
+
+    .service-icon{font-size:25px;color:var(--cyan);margin-bottom:17px}.service-card h3{font-size:15px;margin:0 0 8px}.service-card p{font-size:12px;line-height:1.6;color:#a9bdc4;margin:0}
+    .process{padding:64px 3.5% 72px;background:linear-gradient(120deg,#03121a,#06232d)}
+    .process .section-head{margin-bottom:28px}.process .section-head h2{font-size:clamp(28px,3vw,40px)}
+    .steps{max-width:1400px;margin:30px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .step{display:flex;align-items:center;gap:15px;text-align:left;padding:20px 17px;background:#f8fbfc;color:#10232d;border-radius:16px;min-height:116px;box-shadow:0 12px 25px #0002}
+    .step-num{flex:0 0 48px;width:48px;height:48px;border:0;background:#f07813;color:white;border-radius:50%;display:grid;place-items:center;margin:0;font-size:18px;font-weight:900}
+    .step h3{font-size:15px;margin:0 0 7px;color:#10232d}.step p{color:#52616a;font-size:12px;line-height:1.55;margin:0}
+    .pricing{padding:55px 3.2% 64px;background:#f6f8f8;color:#10232d}
+    .pricing .section-head{margin-bottom:28px}.pricing .section-head h2{color:#10232d;margin:8px 0}.pricing .section-head .sub{color:#5f6e76}
+    .price-grid{max-width:1500px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch}
+    .price-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e4e9e9;border-radius:15px;overflow:hidden;box-shadow:0 9px 22px #10232d12;min-width:0}
+    .price-card img{width:100%;height:120px;object-fit:cover;display:block}
+    .price-body{padding:14px 13px 15px;display:flex;flex-direction:column;flex:1}
+    .price-card h3{font-size:15px;line-height:1.25;margin:0 0 7px;color:#10232d;text-align:center}
+    .price-desc{font-size:11px;line-height:1.45;color:#617078;text-align:center;min-height:48px;margin:0 0 10px}
+    .price-band{background:#fff3e7;border-top:1px solid #ffe1c5;border-bottom:1px solid #ffe1c5;padding:10px 5px;text-align:center;margin:0 -13px 10px;color:#d94e0b}
+    .price-main{font-size:24px;font-weight:900;line-height:1.1}.price-unit{font-size:11px;font-weight:700;color:#d94e0b}
+    .price-small{font-size:11px;color:#27353c;margin-top:4px;font-weight:700}
+    .price-list{list-style:none;padding:0;margin:0 0 13px;font-size:11px;line-height:1.55;color:#293b43;flex:1}
+    .price-list li{margin:3px 0}.price-list li:before{content:'✓';color:#00a9b7;font-weight:900;margin-right:6px}
+    .price-link{display:block;text-align:center;border:1.5px solid #f06416;color:#e6530b;border-radius:22px;padding:8px 5px;font-size:11px;font-weight:850;margin-top:auto}
+    .price-link:hover{background:#f06416;color:white}.price-card.corporate .price-link{background:#f06416;color:white;border-color:#f06416;border-radius:10px}
+    .price-card.corporate .price-link:hover{background:#d84d08}
+    .price-card.corporate .price-band{background:#eff9fa;border-color:#d5f0f1;color:#008c99}
+    .price-card.corporate .price-main{font-size:18px;color:#008c99}
+    .process .kicker,.pricing .kicker{color:#00cddd}
+    .steps{max-width:1100px;margin:38px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step{text-align:center;padding:12px}.step-num{width:58px;height:58px;border:1px solid var(--cyan);color:var(--cyan);border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;font-size:20px;font-weight:800}
+    .step h3{font-size:15px;margin:0 0 9px}.step p{color:#b6c8ce;font-size:12px;line-height:1.65;margin:0}
+    .contact{padding:68px 5%;text-align:center;background:#031018}
+    .contact-box{max-width:850px;margin:auto;border:1px solid #087e8b;border-radius:18px;padding:42px 25px;background:radial-gradient(ellipse at 50% 0,#08708038,transparent 65%),#061923}
+    footer{padding:24px 5%;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #12333d;color:#a8bbc1;font-size:12px}
+    .whatsapp{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20c76a;color:white;font-size:25px;box-shadow:0 8px 25px #0007;z-index:8}
+    @media(max-width:1250px){.price-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}.price-card img{height:150px}}
+    @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){nav{gap:13px;font-size:11px}.hero{grid-template-columns:1fr  .85fr}.hero-visual{height:480px}.service-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.price-card img{height:115px}.price-body{padding:11px 9px 12px}.price-band{margin-left:-9px;margin-right:-9px}.price-main{font-size:20px}.price-card h3{font-size:13px}.price-list{font-size:10px}.steps{grid-template-columns:1fr}.service-grid.service-gallery{grid-template-columns:1fr 1fr}.service-gallery .service-card img{height:145px}.service-gallery .service-content h3{font-size:14px}.service-gallery .service-content p{font-size:11px;min-height:58px}.topbar{height:74px;padding:0 5%}.mobile-toggle{display:block}nav{display:none;position:absolute;top:74px;left:0;right:0;background:#04151d;padding:18px 5%;align-items:stretch;flex-direction:column;border-bottom:1px solid #17606a}nav.show{display:flex}.dropdown .menu{position:static;width:100%;margin:4px 0 8px;box-shadow:none}.nav-cta{display:inline-flex;justify-content:center}.hero{display:flex;flex-direction:column;align-items:stretch;padding:52px 6% 0;min-height:auto}.hero-copy{padding:0}.hero-visual{height:390px;margin-top:5px}.hero-visual img{object-fit:contain}.intro{font-size:15px}h1{font-size:clamp(40px,11vw,58px)}.service-grid{grid-template-columns:1fr 1fr;gap:10px}.service-card{padding:18px 13px;min-height:135px}.steps{grid-template-columns:1fr 1fr}.services,.process{padding:58px 6%}.contact-box{padding:32px 18px}}
+    @media(max-width:390px){.price-grid{grid-template-columns:1fr}.service-grid,.service-grid.service-gallery{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">INBARAJ <span>FITREC</span><div class="tagline">FITNESS <span>|</span> RECOVERY</div></a>
+  <button class="mobile-toggle" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('show')">☰</button>
+  <nav>
+    <a href="#home">Home</a>
+    <div class="dropdown" id="servicesDropdown">
+      <button class="dropbtn" onclick="document.getElementById('servicesDropdown').classList.toggle('open')">Services⌄</button>
+      <div class="menu">
+        <a href="#services"><span class="ico">▦</span>All Services</a>
+        <a href="#online-group"><span class="ico">♧</span>Online Group Training</a>
+        <a href="#one-to-one"><span class="ico">♙</span>1:1 Training</a>
+        <a href="#mobility"><span class="ico">↗</span>Mobility Training</a>
+        <a href="#thai-stretch"><span class="ico">✿</span>Thai Stretch</a>
+        <a href="#nutrition"><span class="ico">♡</span>Nutrition Guidance</a>
+        <a href="#corporate"><span class="ico">▥</span>Corporate Fitness Program</a>
+      </div>
+    </div>
+    <a href="#services">Media</a><a href="#blog">Blog</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+    <a class="nav-cta" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27d%20like%20to%20book%20a%20consultation.">Book a Call</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">PERSONAL FITNESS COACHING</div>
+      <h1>GET STRONGER.<span class="accent">MOVE BETTER.</span>LIVE STRONGER.</h1>
+      <p class="intro">Personalised fitness coaching, mobility, recovery and nutrition guidance to help you build a fitter, stronger and more resilient you.</p>
+      <div class="actions">
+        <a class="primary" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27d%20like%20to%20book%20a%20free%20consultation.">BOOK A FREE CONSULTATION&nbsp; →</a>
+        <a class="secondary" href="#about">MEET YOUR COACH</a>
+      </div>
+      <div class="note">A personal conversation to understand your goals and next steps.</div>
+    </div>
+    <div class="hero-visual"><img src="assets/coach-hero.webp" alt="Coach Inbaraj holding a dumbbell in a dark training environment"></div>
+  </section>
+  <section class="services" id="services">
+    <div class="section-head"><div class="kicker">OUR SERVICES</div><h2>Our Fitness &amp; Wellness Services</h2><p class="sub">Personalised, flexible and goal-focused support for your fitness journey.</p></div>
+    <div class="service-grid service-gallery">
+      <article class="service-card" id="online-group"><img src="assets/online-group-training.webp" alt="Group fitness training"><div class="service-content"><h3>Online Group Training</h3><p>Live, coach-led group sessions for strength, fitness and conditioning.</p><a href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Online%20Group%20Training.">Join Group Training →</a></div></article>
+      <article class="service-card" id="one-to-one"><img src="assets/one-to-one-coaching.webp" alt="Personal training session"><div class="service-content"><h3>1:1 Training</h3><p>Personalised coaching, focused guidance and regular progress tracking.</p><a href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%201%3A1%20Training.">Start 1:1 Training →</a></div></article>
+      <article class="service-card" id="mobility"><img src="assets/mobility-training.webp" alt="Mobility and flexibility training"><div class="service-content"><h3>Mobility Training</h3><p>Improve flexibility, movement quality and body control.</p><a href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Mobility%20Training.">Explore Mobility Training →</a></div></article>
+      <article class="service-card" id="thai-stretch"><img src="assets/thai-stretch.webp" alt="Assisted stretching session"><div class="service-content"><h3>Thai Stretch</h3><p>Guided assisted stretching to release tension and support comfortable movement.</p><a href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Thai%20Stretch.">Book Thai Stretch →</a></div></article>
+      <article class="service-card" id="nutrition"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=720&q=80" alt="Healthy balanced meal"><div class="service-content"><h3>Nutrition Guidance</h3><p>Practical food guidance and habits to complement your training goals.</p><a href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Nutrition%20Guidance.">Get Nutrition Guidance →</a></div></article>
+      <article class="service-card" id="corporate"><img src="assets/corporate-fitness.webp" alt="Corporate team wellbeing"><div class="service-content"><h3>Corporate Fitness Program</h3><p>Workplace fitness and wellbeing sessions for healthier, more active teams.</p><a href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20the%20Corporate%20Fitness%20Program.">Enquire for Corporate Program →</a></div></article>
+    </div>
+  </section>
+  <section class="process" id="about">
+    <div class="section-head"><div class="kicker">HOW IT WORKS</div><h2>Your Fitness Journey in 4 Simple Steps</h2><p class="sub">Get started with ease and achieve your goals with structured support.</p></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div><h3>Book a Consultation</h3><p>Share your goals and get expert advice.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div><h3>Choose Your Program</h3><p>Select the right plan for your needs.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div><h3>Train & Follow</h3><p>Follow your program with professional guidance.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div><h3>Achieve More</h3><p>Track your progress and build healthier habits.</p></div></div>
+    </div>
+  </section>
+  <section class="pricing" id="pricing">
+    <div class="section-head"><div class="kicker">HOW MUCH IT COSTS</div><h2>Flexible Plans for Individuals &amp; Teams</h2><p class="sub">Invest in your health with transparent and value-packed pricing.</p></div>
+    <div class="price-grid">
+      <article class="price-card"><img src="assets/online-group-training.webp" alt="Online group fitness training"><div class="price-body"><h3>Online Group Training</h3><p class="price-desc">Live group sessions for strength, fitness and conditioning.</p><div class="price-band"><div class="price-main">₹2,555 <span class="price-unit">/ Month</span></div><div class="price-small">20 Sessions + Diet Plan</div></div><ul class="price-list"><li>Live group sessions</li><li>Nutrition guidance</li><li>Progress tracking</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Online%20Group%20Training.">Enquire Now →</a></div></article>
+      <article class="price-card"><img src="assets/one-to-one-coaching.webp" alt="One to one online coaching"><div class="price-body"><h3>1:1 Online Coaching</h3><p class="price-desc">Personalised coaching with complete support.</p><div class="price-band"><div class="price-main">12 Sessions ₹6,000</div><div class="price-small">20 Sessions ₹11,111</div></div><ul class="price-list"><li>Diet chart included</li><li>Weekly check-ins</li><li>Anytime free live support</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%201%3A1%20Online%20Coaching.">Enrol Now →</a></div></article>
+      <article class="price-card"><img src="assets/mobility-training.webp" alt="Mobility training"><div class="price-body"><h3>Mobility Training</h3><p class="price-desc">Improve flexibility, movement quality and body control.</p><div class="price-band"><div class="price-main">₹4,000 <span class="price-unit">/ Month</span></div><div class="price-small">12 Sessions</div></div><ul class="price-list"><li>Improve mobility</li><li>Move with confidence</li><li>Guided sessions</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Mobility%20Training.">Book Now →</a></div></article>
+      <article class="price-card"><img src="assets/thai-stretch.webp" alt="Assisted Thai stretch session"><div class="price-body"><h3>Thai Stretch</h3><p class="price-desc">In-person assisted stretching appointment.</p><div class="price-band"><div class="price-main">₹4,000</div><div class="price-small">1-Hour Session</div></div><ul class="price-list"><li>Deep stretch session</li><li>Release tension</li><li>Support flexibility</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27d%20like%20to%20book%20a%20Thai%20Stretch%20appointment.">Book Now →</a></div></article>
+      <article class="price-card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=720&q=80" alt="Healthy balanced nutrition"><div class="price-body"><h3>Nutrition Guidance</h3><p class="price-desc">Monthly or quarterly personalised diet chart plan.</p><div class="price-band"><div class="price-main">₹600 <span class="price-unit">/ Month</span></div><div class="price-small">₹1,500 / Quarter</div></div><ul class="price-list"><li>Personalised diet chart</li><li>Progress-based plan</li><li>Quarterly updates</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20Nutrition%20Guidance.">Get Plan →</a></div></article>
+      <article class="price-card corporate"><img src="assets/corporate-fitness.webp" alt="Corporate group fitness program"><div class="price-body"><h3>Corporate Fitness Program</h3><p class="price-desc">Custom fitness and wellness programs for your team.</p><div class="price-band"><div class="price-main">Custom Plans</div><div class="price-small">Flexible team options</div></div><ul class="price-list"><li>Team wellness programs</li><li>Onsite / online sessions</li><li>Scalable and flexible plans</li></ul><a class="price-link" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27d%20like%20to%20request%20a%20purpose-specific%20corporate%20fitness%20proposal.">✉ Request Your Purpose →</a></div></article>
+    </div>
+  </section>
+  <section class="contact" id="contact"><div class="contact-box"><div class="kicker">LET'S GET STARTED</div><h2>READY TO MOVE FORWARD?</h2><p class="sub">Tell me about your fitness goals and let's discuss the right coaching option for you.</p><a class="primary" href="https://wa.me/918220430662?text=Hi%20Inbaraj%2C%20I%27m%20interested%20in%20your%20fitness%20coaching.">ENQUIRE ON WHATSAPP →</a></div></section>
+</main>
+<footer><strong>INBARAJ FITREC · FITNESS | RECOVERY</strong><span>© 2026 INBARAJ FITREC. All rights reserved.</span><span>inbarajfitrec@gmail.com</span></footer>
+<a class="whatsapp" aria-label="WhatsApp" href="https://wa.me/918220430662" target="_blank" rel="noopener">◉</a>
+</body>
+</html>
